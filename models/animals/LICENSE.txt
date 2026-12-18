@@ -1,0 +1,14 @@
+Quaternius Ultimate Animated Animals Pack
+==========================================
+License: CC0 1.0 Universal (public domain)
+Source: https://quaternius.com/packs/ultimateanimatedanimals.html
+Mirror: https://github.com/danwahl/animasim (CC0 pack mirror)
+
+Models included:
+- Deer.gltf
+- Stag.gltf
+- Fox.gltf
+- Wolf.gltf
+
+Each model contains Idle, Walk, Gallop, Eating, Death and hit-reaction clips.
+The in-game runtime uses Idle / Walk / Gallop / Eating / Death.

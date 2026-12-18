@@ -1,0 +1,18 @@
+Quaternius Animated Men - CC0 1.0 Universal
+=========================================
+
+Models:
+  villager_Male_Casual.glb
+  villager_Male_LongSleeve.glb
+  villager_Male_Shirt.glb
+  villager_Male_Suit.glb
+
+Author: Quaternius
+Source: https://quaternius.com/
+Pack: Animated Men
+
+License: CC0 1.0 Universal (Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The models were renamed and scaled inside the Godot project; the original
+geometry and animations are unchanged. No endorsement by the author is implied.

@@ -1,0 +1,18 @@
+human_head.glb
+==============
+
+"Human Head" bust by Grab3D.
+Source: https://grab3d.com/models/anatomy/human-head
+License: CC0 1.0 Universal (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The asset is used as the soldier's head in this game. The original downloaded
+model was kept at full resolution; no re-export or decimation is applied.
+
+Soldier_human.glb
+=================
+
+A modified copy of the project's original Soldier.glb. Only the helmet/head
+geometry (triangles whose vertices are weighted to mixamorig:Head) was removed
+so the human head can take its place. Skeleton, skinning, textures and
+animations are unchanged.

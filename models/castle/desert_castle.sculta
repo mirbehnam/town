@@ -1,0 +1,150 @@
+# Desert Crusader Castle — default LAN player castle (Sculta-Pipe, Z-up, metres)
+# Footprint ~37 x 37 m, gate on -Y side, overlooks a 95 m flat castle clearing.
+
+def bx(sx,sy,sz,x,y,z0) = box(sx,sy,sz,z0=z0) | move(x,y,0)
+def cy(r,h,x,y,z0,segs=16) = cyl(r,h,segs=segs,z0=z0) | move(x,y,0)
+def merlon_ring(n,r,bw,bh,z0,cx,cyv) = [(box(bw,0.95,bh,z0=z0) | rot(0,0,360*i/n) | move(r,0,0) | move(cx,cyv,0)) for i in range(n)]
+
+# 1) Foundation plinth and open courtyard pavement
+plinth = box(37,37,0.75,z0=0) | mat("stone_dark", color=(0.55,0.47,0.36), roughness=0.95)
+courtyard = box(25.7,25.7,0.14,z0=0.7) | mat("ground", color=(0.76,0.65,0.47), roughness=0.98)
+
+# 2) Curtain walls (south wall split around the gatehouse)
+walls = union([
+    bx(28.4,2.2,8.2,0,14,0.7),
+    bx(9.6,2.2,8.2,-9.4,-14,0.7),
+    bx(9.6,2.2,8.2,9.4,-14,0.7),
+    bx(2.2,25.8,8.2,-14,0,0.7),
+    bx(2.2,25.8,8.2,14,0,0.7),
+]) | mat("stone", color=(0.80,0.70,0.54), roughness=0.94)
+
+# 3) Round corner towers and gatehouse turrets
+towers = union([
+    cy(4.0,14.2,-14,14,0.0,16),
+    cy(4.0,14.2,14,14,0.0,16),
+    cy(4.0,14.2,-14,-14,0.0,16),
+    cy(4.0,14.2,14,-14,0.0,16),
+    cy(1.85,12.5,-4.9,-15.0,0.0,12),
+    cy(1.85,12.5,4.9,-15.0,0.0,12),
+]) | mat("stone", color=(0.78,0.68,0.52), roughness=0.94)
+
+# 4) Dark stone trim bands (tower rings + keep/gatehouse string courses)
+bands = union([
+    cy(4.35,0.65,-14,14,11.5,16),
+    cy(4.35,0.65,14,14,11.5,16),
+    cy(4.35,0.65,-14,-14,11.5,16),
+    cy(4.35,0.65,14,-14,11.5,16),
+    cy(2.08,0.55,-4.9,-15.0,10.4,12),
+    cy(2.08,0.55,4.9,-15.0,10.4,12),
+    bx(11.4,11.4,0.45,0,5.2,3.0),
+    bx(10.9,10.9,0.55,0,5.2,13.25),
+    bx(9.9,5.45,0.4,0,-14.0,8.2),
+]) | mat("stone_dark", color=(0.56,0.47,0.36), roughness=0.95)
+
+# 5) Keep / donjon at the back of the courtyard
+keep_core = box(10.2,10.2,13.6,z0=0.7) | move(0,5.2,0) | bevel(all,0.28,segs=1) | mat("stone", color=(0.82,0.72,0.55), roughness=0.93)
+keep_door = bx(1.8,0.35,3.4,0,-0.3,0.84) | mat("wood", color=(0.36,0.22,0.12), roughness=0.9)
+
+# 6) Gatehouse block with an open arched passage (cut through front-to-back)
+_gate_block = box(9.8,5.4,11.4,z0=0.7) | move(0,-14.0,0)
+_gate_cut = box(4.4,6.4,5.5,z0=0.45) | move(0,-14.0,0)
+gatehouse = _gate_block | cut(_gate_cut) | mat("stone", color=(0.81,0.71,0.54), roughness=0.93)
+
+# 7) Battlements: wall crenellations, tower rings, keep crown, gatehouse top
+wall_merlons = (
+    [bx(1.15,0.85,1.05,-12.6 + 2.1*i,14.65,8.9) for i in range(13)]
+    + [bx(1.15,0.85,1.05,-12.6 + 2.1*i,-14.65,8.9) for i in range(4)]
+    + [bx(1.15,0.85,1.05,6.3 + 2.1*i,-14.65,8.9) for i in range(4)]
+    + [bx(0.85,1.15,1.05,-14.65,-12.6 + 2.1*i,8.9) for i in range(13)]
+    + [bx(0.85,1.15,1.05,14.65,-12.6 + 2.1*i,8.9) for i in range(13)]
+)
+gate_merlons = (
+    [bx(1.25,0.95,1.1,-3.8 + 1.9*i,-16.25,11.7) for i in range(5)]
+    + [bx(0.95,5.1,1.1,-4.85,-14.0,11.7), bx(0.95,5.1,1.1,4.85,-14.0,11.7)]
+)
+tower_merlons = (
+    merlon_ring(10,3.55,1.15,1.4,13.5,-14,14)
+    + merlon_ring(10,3.55,1.15,1.4,13.5,14,14)
+    + merlon_ring(10,3.55,1.15,1.4,13.5,-14,-14)
+    + merlon_ring(10,3.55,1.15,1.4,13.5,14,-14)
+    + merlon_ring(6,1.55,0.85,1.4,12.1,-4.9,-15.0)
+    + merlon_ring(6,1.55,0.85,1.4,12.1,4.9,-15.0)
+)
+keep_merlons = (
+    [bx(1.2,0.9,1.25,-4.6 + 1.84*i,-0.25,13.7) for i in range(6)]
+    + [bx(1.2,0.9,1.25,-4.6 + 1.84*i,10.65,13.7) for i in range(6)]
+    + [bx(0.9,1.2,1.25,-5.1,-4.1 + 1.84*i,13.7) for i in range(5)]
+    + [bx(0.9,1.2,1.25,5.1,-4.1 + 1.84*i,13.7) for i in range(5)]
+)
+battlements = union(wall_merlons + gate_merlons + tower_merlons + keep_merlons) | mat("stone_trim", color=(0.88,0.80,0.64), roughness=0.9)
+
+# 8) Wooden doors, crates, posts and courtyard props
+wood = union([
+    bx(2.3,0.32,4.6,-3.1,-16.35,0.82),
+    bx(2.3,0.32,4.6,3.1,-16.35,0.82),
+    bx(0.16,0.5,4.8,-2.0,-16.55,0.75),
+    bx(0.16,0.5,4.8,2.0,-16.55,0.75),
+    bx(1.2,1.2,1.1,-8.6,-7.6,0.84),
+    bx(1.0,1.0,0.95,-7.2,-7.1,0.84),
+    bx(1.4,0.9,0.9,8.4,-8.0,0.84),
+    bx(0.9,0.9,1.2,8.8,-6.7,0.84),
+    bx(5.0,0.25,0.25,0,-6.0,3.3),
+    bx(0.3,0.3,3.0,-2.4,-6.0,0.84),
+    bx(0.3,0.3,3.0,2.4,-6.0,0.84),
+    bx(4.8,3.8,0.12,0,-5.9,3.45),
+    bx(2.6,0.3,2.4,-7.8,4.2,0.84),
+    bx(2.2,0.3,2.0,7.8,4.2,0.84),
+]) | mat("wood", color=(0.40,0.25,0.13), roughness=0.9)
+
+# 9) Poles for banners
+poles = union([
+    cy(0.13,4.6,0,5.2,16.2,8),
+    cy(0.10,3.1,-14,14,14.1,8),
+    cy(0.10,3.1,14,14,14.1,8),
+    cy(0.10,3.1,-14,-14,14.1,8),
+    cy(0.10,3.1,14,-14,14.1,8),
+]) | mat("wood_dark", color=(0.26,0.17,0.10), roughness=0.9)
+
+# 10) Hanging/flying banners and cloth awnings (recoloured per player in Godot)
+banners = union([
+    # flying flags on keep and towers
+    bx(2.9,0.12,1.55,1.55,5.2,18.75),
+    bx(2.3,0.10,1.2,-14,14,15.35),
+    bx(2.3,0.10,1.2,14,14,15.35),
+    bx(2.3,0.10,1.2,-14,-14,15.35),
+    bx(2.3,0.10,1.2,14,-14,15.35),
+    # hanging wall banners above gate and on keep front
+    bx(2.4,0.16,4.4,-4.2,-16.75,6.8),
+    bx(2.4,0.16,4.4,4.2,-16.75,6.8),
+    bx(1.8,0.14,4.2,0,-0.32,8.4),
+    # market tent top edges
+    bx(4.9,4.0,0.18,0,-5.9,3.58),
+]) | mat("banner", color=(0.72,0.16,0.13), roughness=0.85)
+
+# 11) Warm emissive windows and torches
+lamps = union([
+    bx(1.05,0.25,1.5,-3.1,-0.12,5.2),
+    bx(1.05,0.25,1.5,3.1,-0.12,5.2),
+    bx(1.05,0.25,1.5,0,-0.12,9.6),
+    bx(0.25,1.05,1.5,5.22,5.2,8.4),
+    bx(0.25,1.05,1.5,-5.22,5.2,8.4),
+    bx(0.95,0.25,1.35,-2.9,-16.72,1.9),
+    bx(0.95,0.25,1.35,2.9,-16.72,1.9),
+    bx(0.55,0.4,0.6,-6.8,-5.7,3.0),
+    bx(0.55,0.4,0.6,6.8,-5.7,3.0),
+]) | mat("lamp", color=(1.0,0.68,0.28), roughness=0.35, emissive=(1.0,0.62,0.22), emissive_strength=2.2)
+
+# 12) Small stone well and courtyard steps
+stone_props = union([
+    cy(1.35,0.85,-5.4,8.4,0.84,12),
+    bx(4.2,1.4,0.32,0,0.2,0.84),
+]) | mat("stone_dark", color=(0.55,0.47,0.36), roughness=0.95)
+
+# 13) Roofs / wooden awnings? (color accent strips on keep corners)
+keep_trim = union([
+    bx(0.7,0.7,13.8,-5.0,0.2,0.7),
+    bx(0.7,0.7,13.8,5.0,0.2,0.7),
+    bx(0.7,0.7,13.8,-5.0,10.2,0.7),
+    bx(0.7,0.7,13.8,5.0,10.2,0.7),
+]) | mat("stone_trim", color=(0.88,0.80,0.64), roughness=0.9)
+
